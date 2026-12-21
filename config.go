@@ -19,7 +19,7 @@ func parseKeyValue(path string) (*Config, error) {
 		return nil, fmt.Errorf("cannot read config file %s: %w", path, err)
 	}
 	cfg := &Config{}
-	for _, line := range strings.Split(string(data), "\n") {
+	for line := range strings.SplitSeq(string(data), "\n") {
 		k, v, ok := strings.Cut(line, "=")
 		if !ok {
 			continue
@@ -132,7 +132,7 @@ func parseGitconfig(path string) (*Config, error) {
 	}
 	cfg := &Config{}
 	inUser := false
-	for _, line := range strings.Split(string(data), "\n") {
+	for line := range strings.SplitSeq(string(data), "\n") {
 		trimmed := strings.TrimSpace(line)
 		if strings.HasPrefix(trimmed, "[") {
 			// Extract name between '[' and ']', ignoring inline comments after ']'

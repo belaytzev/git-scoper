@@ -77,7 +77,7 @@ func TestApplyConfig_concurrentWorktrees(t *testing.T) {
 	}
 
 	repos := []string{main}
-	for i := 0; i < 4; i++ {
+	for i := range 4 {
 		wt := filepath.Join(t.TempDir(), fmt.Sprintf("wt%d", i))
 		out, err := exec.Command("git", "-C", main, "worktree", "add", "-b",
 			fmt.Sprintf("b%d", i), wt).CombinedOutput()
