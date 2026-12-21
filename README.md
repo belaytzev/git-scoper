@@ -7,7 +7,7 @@
 > 🎯 Automatically apply git `user.name` and `user.email` to every repository in a directory — so you never commit with the wrong identity again.
 
 [![GitHub release](https://img.shields.io/github/v/release/belaytzev/git-scoper?style=flat-square)](https://github.com/belaytzev/git-scoper/releases)
-[![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat-square&logo=go)](https://go.dev)
+[![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat-square&logo=go)](https://go.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![CI](https://img.shields.io/github/actions/workflow/status/belaytzev/git-scoper/ci.yml?style=flat-square&label=CI)](https://github.com/belaytzev/git-scoper/actions)
 [![Homebrew](https://img.shields.io/badge/Homebrew-tap-FBB040?style=flat-square&logo=homebrew)](https://github.com/belaytzev/homebrew-tap)
@@ -73,7 +73,7 @@ brew install git-scoper
 
 ### 🔧 From Source
 
-Requires Go 1.21+:
+Requires Go 1.25+:
 
 ```bash
 go install github.com/belaytzev/git-scoper@latest
