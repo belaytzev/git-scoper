@@ -5,7 +5,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"sort"
+	"slices"
+	"strings"
 )
 
 // version is set at build time via -ldflags "-X main.version=..."
@@ -102,7 +103,7 @@ func main() {
 			entries = append(entries, entry{statusSkipped, rel})
 		}
 
-		sort.Slice(entries, func(i, j int) bool { return entries[i].path < entries[j].path })
+		slices.SortFunc(entries, func(a, b entry) int { return strings.Compare(a.path, b.path) })
 
 		updated, skippedCount := 0, 0
 		for _, e := range entries {
@@ -148,7 +149,7 @@ func main() {
 		entries = append(entries, entry{statusSkipped, rel, nil})
 	}
 
-	sort.Slice(entries, func(i, j int) bool { return entries[i].path < entries[j].path })
+	slices.SortFunc(entries, func(a, b entry) int { return strings.Compare(a.path, b.path) })
 
 	updated, failed, skippedCount := 0, 0, 0
 	for _, e := range entries {

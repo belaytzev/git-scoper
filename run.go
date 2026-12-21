@@ -15,9 +15,7 @@ func runAll(repos []string, cfg *Config, workers int) []Result {
 	if len(repos) == 0 {
 		return nil
 	}
-	if workers <= 0 {
-		workers = 1
-	}
+	workers = max(workers, 1)
 
 	jobs := make(chan string, len(repos))
 	for _, r := range repos {
@@ -28,14 +26,12 @@ func runAll(repos []string, cfg *Config, workers int) []Result {
 	out := make(chan Result, len(repos))
 
 	var wg sync.WaitGroup
-	for i := 0; i < workers; i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+	for range workers {
+		wg.Go(func() {
 			for repo := range jobs {
 				out <- Result{Path: repo, Err: applyConfig(repo, cfg.Name, cfg.Email)}
 			}
-		}()
+		})
 	}
 
 	go func() {

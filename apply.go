@@ -29,8 +29,8 @@ func configOwner(repoPath string) string {
 		return resolve(gitPath)
 	}
 	dir := filepath.ToSlash(strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(string(data)), "gitdir:")))
-	if i := strings.Index(dir, "/worktrees/"); i >= 0 {
-		return resolve(dir[:i])
+	if before, _, ok := strings.Cut(dir, "/worktrees/"); ok {
+		return resolve(before)
 	}
 	return resolve(dir) // submodule: has its own config
 }
